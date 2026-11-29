@@ -77,9 +77,19 @@ return {
     },
   },
   {
-    "mrjones2014/smart-splits.nvim",
-    build = "./kitty/install-kittens.bash",
-    event = "VeryLazy",
+    "smart-splits-nvim/smart-splits.nvim",
+    lazy = false,
+    dependencies = {
+      {
+        "smart-splits-nvim/backend-kitty",
+        build = "./kitten/install_relative_resize.lua",
+      },
+    },
+    opts = {
+      mux = {
+        backend = "smart-splits-backend-kitty",
+      },
+    },
     keys = {
       {
         "<A-h>",
@@ -131,9 +141,8 @@ return {
       },
       {
         "<C-\\>",
-        function()
-          require("smart-splits").move_cursor_previous()
-        end,
+        "<C-w>p",
+        desc = "Move cursor to previous window",
       },
     },
   },
