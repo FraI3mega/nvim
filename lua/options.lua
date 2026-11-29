@@ -75,6 +75,7 @@ vim.o.confirm = true
 
 -- space tabs
 vim.o.smarttab = true
+vim.o.expandtab = true
 vim.o.shiftwidth = 2
 vim.o.breakindent = true
 vim.o.tabstop = 2
