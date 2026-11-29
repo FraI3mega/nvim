@@ -80,7 +80,26 @@ vim.lsp.config("cssls", {
 
 vim.lsp.enable("html")
 vim.lsp.enable("cssls")
-vim.lsp.enable("emmet_language_server")
+vim.lsp.config(
+  "emmet-language-server",
+  vim.tbl_deep_extend("force", vim.lsp.config["emmet_language_server"], {
+    init_options = {
+      showAbbreviationSuggestions = true,
+      showExpandedAbbreviation = "always",
+      showSuggestionsAsSnippets = true,
+    },
+    on_attach = function(client)
+      local cp = client.server_capabilities.completionProvider
+      if cp then
+        cp.triggerCharacters = cp.triggerCharacters or {}
+        if not vim.tbl_contains(cp.triggerCharacters, ":") then
+          table.insert(cp.triggerCharacters, ":")
+        end
+      end
+    end,
+  })
+)
+vim.lsp.enable("emmet-language-server")
 vim.lsp.enable("vtsls")
 
 vim.lsp.enable("slang_server")

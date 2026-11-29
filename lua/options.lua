@@ -82,4 +82,8 @@ vim.o.tabstop = 2
 
 vim.o.termguicolors = true
 
+-- Keep treesitter folds open by default when opening files
+vim.o.foldlevel = 99
+vim.o.foldlevelstart = 99
+
 -- vim: ts=2 sts=2 sw=2 et
