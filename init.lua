@@ -116,8 +116,6 @@ end
 -- [[ Configure and install plugins ]]
 require("lazy-plugins")
 
-require("oil").setup()
-
 require("custom.lsp")
 require("custom.treesitter")
 
