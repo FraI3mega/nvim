@@ -1,3 +1,1 @@
-return {
-  { "artemave/workspace-diagnostics.nvim" },
-}
+return {}

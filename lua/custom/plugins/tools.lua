@@ -162,6 +162,7 @@ return {
     opts = {
       graph_style = vim.env.TERM == "xterm-kitty" and "kitty" or "unicode",
       disable_signs = true,
+      auto_fetch = true,
     },
   },
   {
